@@ -128,33 +128,29 @@
   </metadata>
   <data name="richTextBox1.Text" xml:space="preserve">
     <value>cuchara
-	entero x;
-	entero b;
-	entero z;
-	entero suma;
-	caracter opcion;
+      entero a;
+      entero b;
+      entero c;
+      entero total;
+      entero libre;
 
 metodo Sumar iniM
-	suma = x + 5;
+      total = a + 5;
 finM
 
 inicio
-	imprimir("Dime la opcion");
-	leer(opcion);
-
-	si(opcion == 'S') iniS
-		llamar Sumar;
-	sino
-		suma = 0;
-	finS
-
-	si(x + 3 &lt; b y b &lt; z) iniS
-		llamar Sumar;
-	finS
-
-	mientras(x &lt; 10 o x == 3) iniC
-		inc(x, 1);
-	finC
+      a = 5 + 3;
+      b = a * 2;
+      total = a + b;
+      si (b &gt; 10) iniS
+            c = b - 6;
+      sino
+            c = 0;
+      finS
+      mientras (c &lt; 20) iniC
+            inc(c, 1);
+      finC
+      llamar Sumar;
 fin
 
 </value>

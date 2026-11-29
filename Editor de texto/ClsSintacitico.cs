@@ -190,6 +190,7 @@ namespace Editor_de_texto
             tablaVariables.Columns.Add("Variable");
             tablaVariables.Columns.Add("Tipo");
             tablaVariables.Columns.Add("Valor inicial");
+            tablaVariables.Columns.Add("En uso");
             tablaError = tablaErrores;
 
             if (tablaLexico.Rows.Count == 0)
@@ -276,22 +277,22 @@ namespace Editor_de_texto
                                 if (partes[0] == "entero")
                                 {
                                     tipoInicial = "int";
-                                    tablaVariables.Rows.Add(partes[1], partes[0], "0");
+                                    tablaVariables.Rows.Add(partes[1], partes[0], "0", "No");
                                 }
                                 else if (partes[0] == "doble")
                                 {
                                     tipoInicial = "double";
-                                    tablaVariables.Rows.Add(partes[1], partes[0], "0.0");
+                                    tablaVariables.Rows.Add(partes[1], partes[0], "0.0", "No");
                                 }
                                 else if (partes[0] == "cadena")
                                 {
                                     tipoInicial = "string";
-                                    tablaVariables.Rows.Add(partes[1], partes[0], "\"\"");
+                                    tablaVariables.Rows.Add(partes[1], partes[0], "\"\"", "No");
                                 }
                                 else if (partes[0] == "caracter")
                                 {
                                     tipoInicial = "char";
-                                    tablaVariables.Rows.Add(partes[1], partes[0], "' '");
+                                    tablaVariables.Rows.Add(partes[1], partes[0], "' '", "No");
                                 }
                             }
                         }

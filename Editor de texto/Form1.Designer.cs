@@ -96,7 +96,7 @@
             this.depurarToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1159, 40);
+            this.menuStrip1.Size = new System.Drawing.Size(1159, 42);
             this.menuStrip1.TabIndex = 2;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -257,19 +257,19 @@
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 2;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
             this.tableLayoutPanel1.Controls.Add(this.richTextBox1, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.panel1, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel3, 1, 1);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 40);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 42);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1159, 525);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 80F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1159, 523);
             this.tableLayoutPanel1.TabIndex = 3;
             // 
             // richTextBox1
@@ -278,7 +278,7 @@
             this.richTextBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.richTextBox1.Location = new System.Drawing.Point(3, 3);
             this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(531, 309);
+            this.richTextBox1.Size = new System.Drawing.Size(805, 412);
             this.richTextBox1.TabIndex = 2;
             this.richTextBox1.Text = resources.GetString("richTextBox1.Text");
             this.richTextBox1.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
@@ -286,16 +286,16 @@
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.ColumnCount = 2;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 46.59091F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 53.40909F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 95F));
             this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel4, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.panel4, 1, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(540, 3);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(814, 3);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(616, 309);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(342, 412);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
             // tableLayoutPanel4
@@ -311,7 +311,7 @@
             this.tableLayoutPanel4.RowCount = 2;
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(281, 303);
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(11, 406);
             this.tableLayoutPanel4.TabIndex = 0;
             // 
             // dgvSintactico
@@ -320,13 +320,13 @@
             this.dgvSintactico.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvSintactico.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSintactico.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvSintactico.Location = new System.Drawing.Point(4, 155);
+            this.dgvSintactico.Location = new System.Drawing.Point(4, 207);
             this.dgvSintactico.Margin = new System.Windows.Forms.Padding(4);
             this.dgvSintactico.Name = "dgvSintactico";
             this.dgvSintactico.RowHeadersVisible = false;
             this.dgvSintactico.RowHeadersWidth = 62;
             this.dgvSintactico.RowTemplate.Height = 28;
-            this.dgvSintactico.Size = new System.Drawing.Size(273, 144);
+            this.dgvSintactico.Size = new System.Drawing.Size(3, 195);
             this.dgvSintactico.TabIndex = 9;
             this.dgvSintactico.Visible = false;
             // 
@@ -342,7 +342,7 @@
             this.dgvPalabras.RowHeadersVisible = false;
             this.dgvPalabras.RowHeadersWidth = 62;
             this.dgvPalabras.RowTemplate.Height = 28;
-            this.dgvPalabras.Size = new System.Drawing.Size(273, 143);
+            this.dgvPalabras.Size = new System.Drawing.Size(3, 195);
             this.dgvPalabras.TabIndex = 8;
             this.dgvPalabras.Visible = false;
             // 
@@ -350,9 +350,9 @@
             // 
             this.panel4.Controls.Add(this.richTEnsamblador);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel4.Location = new System.Drawing.Point(290, 3);
+            this.panel4.Location = new System.Drawing.Point(20, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(323, 303);
+            this.panel4.Size = new System.Drawing.Size(319, 406);
             this.panel4.TabIndex = 1;
             // 
             // richTEnsamblador
@@ -361,17 +361,17 @@
             this.richTEnsamblador.Dock = System.Windows.Forms.DockStyle.Fill;
             this.richTEnsamblador.Location = new System.Drawing.Point(0, 0);
             this.richTEnsamblador.Name = "richTEnsamblador";
-            this.richTEnsamblador.Size = new System.Drawing.Size(323, 303);
+            this.richTEnsamblador.Size = new System.Drawing.Size(319, 406);
             this.richTEnsamblador.TabIndex = 3;
-            this.richTEnsamblador.Text = "\n";
+            this.richTEnsamblador.Text = "";
             // 
             // panel1
             // 
             this.panel1.Controls.Add(this.dgvErrores);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(3, 318);
+            this.panel1.Location = new System.Drawing.Point(3, 421);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(531, 204);
+            this.panel1.Size = new System.Drawing.Size(805, 99);
             this.panel1.TabIndex = 4;
             // 
             // dgvErrores
@@ -386,7 +386,7 @@
             this.dgvErrores.RowHeadersVisible = false;
             this.dgvErrores.RowHeadersWidth = 62;
             this.dgvErrores.RowTemplate.Height = 28;
-            this.dgvErrores.Size = new System.Drawing.Size(531, 204);
+            this.dgvErrores.Size = new System.Drawing.Size(805, 99);
             this.dgvErrores.TabIndex = 6;
             // 
             // tableLayoutPanel3
@@ -397,20 +397,20 @@
             this.tableLayoutPanel3.Controls.Add(this.panel3, 1, 0);
             this.tableLayoutPanel3.Controls.Add(this.panel2, 0, 0);
             this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(540, 318);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(814, 421);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(616, 204);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(342, 99);
             this.tableLayoutPanel3.TabIndex = 5;
             // 
             // panel3
             // 
             this.panel3.Controls.Add(this.listBLista);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel3.Location = new System.Drawing.Point(354, 3);
+            this.panel3.Location = new System.Drawing.Point(197, 3);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(259, 198);
+            this.panel3.Size = new System.Drawing.Size(142, 93);
             this.panel3.TabIndex = 1;
             // 
             // listBLista
@@ -420,7 +420,7 @@
             this.listBLista.ItemHeight = 29;
             this.listBLista.Location = new System.Drawing.Point(0, 0);
             this.listBLista.Name = "listBLista";
-            this.listBLista.Size = new System.Drawing.Size(259, 198);
+            this.listBLista.Size = new System.Drawing.Size(142, 93);
             this.listBLista.TabIndex = 0;
             this.listBLista.Visible = false;
             // 
@@ -430,7 +430,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(3, 3);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(345, 198);
+            this.panel2.Size = new System.Drawing.Size(188, 93);
             this.panel2.TabIndex = 0;
             // 
             // dgvVariables
@@ -445,7 +445,7 @@
             this.dgvVariables.RowHeadersVisible = false;
             this.dgvVariables.RowHeadersWidth = 62;
             this.dgvVariables.RowTemplate.Height = 28;
-            this.dgvVariables.Size = new System.Drawing.Size(345, 198);
+            this.dgvVariables.Size = new System.Drawing.Size(188, 93);
             this.dgvVariables.TabIndex = 7;
             this.dgvVariables.Visible = false;
             // 
