@@ -127,24 +127,31 @@
     <value>337, 17</value>
   </metadata>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>cuchara 
-	entero x;
-	entero suma;
-	entero resta;
-método Sumar inicio
-	suma = 5 + y;
-fin
-método restar inicio
-	resta = x-y;
-fin
-	imprimir("Dime la opcion");
-	leer(opción);
+    <value>cuchara
+    doble nota;
+    doble suma;
+    doble cantidad;
+    doble promedio;
+    doble centinela;
 
-	si(opción == 'S') inicio
-		call Sumar;
-	sino
-		call Multiplicar;
-	fin
+inicio
+    centinela = 0.0 - 1.0;
+    suma = 0.0;
+    cantidad = 0.0;
+    imprimir("Calificaciones (-1 para terminar):");
+    leer(nota);
+    mientras (nota &lt;&gt; centinela) iniC
+        suma = suma + nota;
+        cantidad = cantidad + 1.0;
+        leer(nota);
+    finC
+    si (cantidad &gt; 0.0) iniS
+        promedio = suma / cantidad;
+        imprimir("Promedio:");
+        imprimir(promedio);
+    sino
+        imprimir("No se capturaron calificaciones");
+    finS
 fin</value>
   </data>
 </root>

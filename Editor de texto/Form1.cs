@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace Editor_de_texto
 {
@@ -116,10 +117,112 @@ namespace Editor_de_texto
             var tablasSint = objSintactico.RecorrerSintactico(tablaTokens, tablaErrores);
             DataTable tablaSintactica = tablasSint.Item1;
             tablaErrores = tablasSint.Item2;
+            DataTable tablaVariables = tablasSint.Item3;
 
-            dgvPalabras.DataSource = tablaTokens;    
-            dgvErrores.DataSource = tablaErrores;   
-            dgvSintactico.DataSource = tablaSintactica; 
+            tablaErrores = objSintactico.ErroresSemanticos(tablaSintactica, tablaVariables, tablaErrores);
+
+            dgvPalabras.DataSource = tablaTokens;
+            dgvErrores.DataSource = tablaErrores;
+            dgvSintactico.DataSource = tablaSintactica;
+            dgvVariables.DataSource = tablaVariables;
+            listBLista.DataSource = objSintactico.GenerarListaPostFija(tablaSintactica);
+        }
+
+        private void depurarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvErrores.Rows.Count != 1)
+            {
+                richTEnsamblador.Text = "";
+                MessageBox.Show("Hay errores en el codigo. Corrigelos antes de depurar.");
+                return;
+            }
+
+            clsEnsamblador objEnsamblar = new clsEnsamblador();
+            richTEnsamblador.Text = objEnsamblar.GenerarCodigo(
+                (DataTable)dgvVariables.DataSource,
+                (List<string>)listBLista.DataSource);
+
+            try
+            {
+                string carpeta = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    "ProgramasEmu8086");
+                Directory.CreateDirectory(carpeta);
+
+                string archivo = Path.Combine(carpeta, "programa.asm");
+                File.WriteAllText(
+                    archivo,
+                    richTEnsamblador.Text.Replace("\r\n", "\n").Replace("\n", "\r\n"),
+                    Encoding.ASCII);
+
+                string exe = BuscarEmu8086();
+                if (exe == null)
+                {
+                    MessageBox.Show("No se encontro emu8086. El archivo quedo guardado en:\n" + archivo);
+                    return;
+                }
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = exe,
+                    Arguments = "\"" + archivo + "\"",
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo abrir emu8086:\n" + ex.Message);
+            }
+        }
+
+        private string BuscarEmu8086()
+        {
+            string carpetaConfig = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "EditorDeTexto");
+            string archivoConfig = Path.Combine(carpetaConfig, "emu8086.path");
+
+            // 1) ruta guardada de una ejecucion anterior
+            if (File.Exists(archivoConfig))
+            {
+                string guardada = File.ReadAllText(archivoConfig).Trim();
+                if (File.Exists(guardada)) return guardada;
+            }
+
+            // 2) ubicaciones habituales
+            string[] candidatos =
+            {
+                @"C:\emu8086\emu8086.exe",
+                @"C:\Program Files (x86)\emu8086\emu8086.exe",
+                @"C:\Program Files\emu8086\emu8086.exe"
+            };
+            foreach (string c in candidatos)
+            {
+                if (File.Exists(c))
+                {
+                    GuardarRutaEmu(carpetaConfig, archivoConfig, c);
+                    return c;
+                }
+            }
+
+            // 3) preguntar una sola vez
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Title = "Selecciona emu8086.exe";
+                ofd.Filter = "emu8086|emu8086.exe|Ejecutables (*.exe)|*.exe";
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    GuardarRutaEmu(carpetaConfig, archivoConfig, ofd.FileName);
+                    return ofd.FileName;
+                }
+            }
+            return null;
+        }
+
+        private void GuardarRutaEmu(string carpeta, string archivo, string ruta)
+        {
+            Directory.CreateDirectory(carpeta);
+            File.WriteAllText(archivo, ruta);
         }
     }
 }
