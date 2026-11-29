@@ -128,31 +128,30 @@
   </metadata>
   <data name="richTextBox1.Text" xml:space="preserve">
     <value>cuchara
-      entero a;
-      entero b;
-      entero c;
-      entero total;
-      entero libre;
-
-metodo Sumar iniM
-      total = a + 5;
-finM
+    doble nota;
+    doble suma;
+    doble cantidad;
+    doble promedio;
+    doble centinela;
 
 inicio
-      a = 5 + 3;
-      b = a * 2;
-      total = a + b;
-      si (b &gt; 10) iniS
-            c = b - 6;
-      sino
-            c = 0;
-      finS
-      mientras (c &lt; 20) iniC
-            inc(c, 1);
-      finC
-      llamar Sumar;
-fin
-
-</value>
+    centinela = 0.0 - 1.0;
+    suma = 0.0;
+    cantidad = 0.0;
+    imprimir("Calificaciones (-1 para terminar):");
+    leer(nota);
+    mientras (nota &lt;&gt; centinela) iniC
+        suma = suma + nota;
+        cantidad = cantidad + 1.0;
+        leer(nota);
+    finC
+    si (cantidad &gt; 0.0) iniS
+        promedio = suma / cantidad;
+        imprimir("Promedio:");
+        imprimir(promedio);
+    sino
+        imprimir("No se capturaron calificaciones");
+    finS
+fin</value>
   </data>
 </root>

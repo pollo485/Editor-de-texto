@@ -722,7 +722,7 @@ namespace Editor_de_texto
 
                             int idxAbre = partes.IndexOf("(");
                             int idxCierra = partes.LastIndexOf(")");
-                            List<string> condicion = partes.Skip(idxAbre + 1).Take(idxCierra - idxAbre - 1).ToList();
+                            List<string> condicion = partes.Skip(idxAbre).Take(idxCierra - idxAbre + 1).ToList();
                             ProcesarExpresionPostfija(condicion);
 
                             listaPostFija.Add($"inicioSi{contIf}");
@@ -752,7 +752,7 @@ namespace Editor_de_texto
 
                             int idxAbre = partes.IndexOf("(");
                             int idxCierra = partes.LastIndexOf(")");
-                            List<string> condicion = partes.Skip(idxAbre + 1).Take(idxCierra - idxAbre - 1).ToList();
+                            List<string> condicion = partes.Skip(idxAbre).Take(idxCierra - idxAbre + 1).ToList();
                             ProcesarExpresionPostfija(condicion);
 
                             listaPostFija.Add($"inicioMientras{contWhile}");
